@@ -1,0 +1,10 @@
+name: Source ZIP
+on: workflow_dispatch
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: zip -r source.zip . -i '*.kt' '*.java' '*.xml' '*.kts'
+      - uses: actions/upload-artifact@v7
+        with: {path: source.zip, archive: false}
